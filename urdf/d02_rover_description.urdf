@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="d02_rover_description">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.135140 -0.073820 0.060000" rpy="0 0 0" />
+      <mass value="1.5" />
+      <inertia ixx="0.008" ixy="0" ixz="0" iyy="0.014" iyz="0" izz="0.020" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/hemant/d02_rover_ws/src/d02_rover_description/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/hemant/d02_rover_ws/src/d02_rover_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_front_wheel">
+    <inertial>
+      <origin xyz="0 -0.015 0" rpy="0 0 0" />
+      <mass value="0.22" />
+      <inertia ixx="0.000158" ixy="0" ixz="0" iyy="0.000275" iyz="0" izz="0.000158" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/hemant/d02_rover_ws/src/d02_rover_description/meshes/left_front_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.11373 0.11373 0.11373 1" />
+      </material>
+    </visual>
+    <collision><origin xyz="0 -0.015 0" rpy="1.5708 0 0" /><geometry><cylinder radius="0.05" length="0.03" /></geometry></collision></link>
+  <joint name="left_front_wheel_joint" type="continuous">
+    <origin xyz="0.27264 0.036182 0.025079" rpy="-3.1416 0 0" />
+    <parent link="base_link" />
+    <child link="left_front_wheel" />
+    <axis xyz="0 -1 0" />
+  <dynamics damping="0.02" friction="0.0" /></joint>
+  <link name="right_front_wheel">
+    <inertial>
+      <origin xyz="0 0.015 0" rpy="0 0 0" />
+      <mass value="0.22" />
+      <inertia ixx="0.000158" ixy="0" ixz="0" iyy="0.000275" iyz="0" izz="0.000158" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/hemant/d02_rover_ws/src/d02_rover_description/meshes/right_front_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.11373 0.11373 0.11373 1" />
+      </material>
+    </visual>
+    <collision><origin xyz="0 0.015 0" rpy="1.5708 0 0" /><geometry><cylinder radius="0.05" length="0.03" /></geometry></collision></link>
+  <joint name="right_front_wheel_joint" type="continuous">
+    <origin xyz="0.27264 -0.18382 0.025079" rpy="-3.1416 0 0" />
+    <parent link="base_link" />
+    <child link="right_front_wheel" />
+    <axis xyz="0 -1 0" />
+  <dynamics damping="0.02" friction="0.0" /></joint>
+  <link name="left_rear_wheel">
+    <inertial>
+      <origin xyz="0 -0.015 0" rpy="0 0 0" />
+      <mass value="0.22" />
+      <inertia ixx="0.000158" ixy="0" ixz="0" iyy="0.000275" iyz="0" izz="0.000158" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/hemant/d02_rover_ws/src/d02_rover_description/meshes/left_rear_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.11373 0.11373 0.11373 1" />
+      </material>
+    </visual>
+    <collision><origin xyz="0 -0.015 0" rpy="1.5708 0 0" /><geometry><cylinder radius="0.05" length="0.03" /></geometry></collision></link>
+  <joint name="left_rear_wheel_joint" type="continuous">
+    <origin xyz="-0.0023586 0.036182 0.025079" rpy="-3.1416 0 0" />
+    <parent link="base_link" />
+    <child link="left_rear_wheel" />
+    <axis xyz="0 -1 0" />
+  <dynamics damping="0.02" friction="0.0" /></joint>
+  <link name="right_rear_wheel">
+    <inertial>
+      <origin xyz="0 0.015 0" rpy="0 0 0" />
+      <mass value="0.22" />
+      <inertia ixx="0.000158" ixy="0" ixz="0" iyy="0.000275" iyz="0" izz="0.000158" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/hemant/d02_rover_ws/src/d02_rover_description/meshes/right_rear_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.11373 0.11373 0.11373 1" />
+      </material>
+    </visual>
+    <collision><origin xyz="0 0.015 0" rpy="1.5708 0 0" /><geometry><cylinder radius="0.05" length="0.03" /></geometry></collision></link>
+  <joint name="right_rear_wheel_joint" type="continuous">
+    <origin xyz="-0.0023586 -0.18382 0.025079" rpy="-3.1416 0 0" />
+    <parent link="base_link" />
+    <child link="right_rear_wheel" />
+    <axis xyz="0 -1 0" />
+  <dynamics damping="0.02" friction="0.0" /></joint>
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="2.7756E-17 4.3021E-16 -0.0175" rpy="0 0 0" />
+      <mass value="0.072365" />
+      <inertia ixx="1.6546E-05" ixy="-1.6441E-36" ixz="-6.5691E-37" iyy="1.6546E-05" iyz="-9.2651E-22" izz="1.8317E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/hemant/d02_rover_ws/src/d02_rover_description/meshes/lidar_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/hemant/d02_rover_ws/src/d02_rover_description/meshes/lidar_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <origin xyz="0.17916 -0.073818 0.15608" rpy="-3.1416 0 0" />
+    <parent link="base_link" />
+    <child link="lidar_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="camera_link">
+    <inertial>
+      <origin xyz="0 0.0125 0" rpy="0 0 0" />
+      <mass value="0.022625" />
+      <inertia ixx="2.3568E-06" ixy="1.597E-22" ixz="5.2371E-21" iyy="4.1951E-06" iyz="4.9143E-37" izz="4.1951E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/hemant/d02_rover_ws/src/d02_rover_description/meshes/camera_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79608 0.82353 0.93725 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="file:///home/hemant/d02_rover_ws/src/d02_rover_description/meshes/camera_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="0.26991 -0.06163 0.054079" rpy="1.5708 0 1.5708" />
+    <parent link="base_link" />
+    <child link="camera_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+<gazebo reference="left_front_wheel"><mu1>1.8</mu1><mu2>0.05</mu2><fdir1>1 0 0</fdir1><kp>250000.0</kp><kd>40.0</kd><minDepth>0.001</minDepth><maxVel>0.05</maxVel></gazebo><gazebo reference="right_front_wheel"><mu1>1.8</mu1><mu2>0.05</mu2><fdir1>1 0 0</fdir1><kp>250000.0</kp><kd>40.0</kd><minDepth>0.001</minDepth><maxVel>0.05</maxVel></gazebo><gazebo reference="left_rear_wheel"><mu1>1.8</mu1><mu2>0.05</mu2><fdir1>1 0 0</fdir1><kp>250000.0</kp><kd>40.0</kd><minDepth>0.001</minDepth><maxVel>0.05</maxVel></gazebo><gazebo reference="right_rear_wheel"><mu1>1.8</mu1><mu2>0.05</mu2><fdir1>1 0 0</fdir1><kp>250000.0</kp><kd>40.0</kd><minDepth>0.001</minDepth><maxVel>0.05</maxVel></gazebo><gazebo><plugin filename="libignition-gazebo-diff-drive-system.so" name="ignition::gazebo::systems::DiffDrive"><left_joint>left_front_wheel_joint</left_joint><left_joint>left_rear_wheel_joint</left_joint><right_joint>right_front_wheel_joint</right_joint><right_joint>right_rear_wheel_joint</right_joint><wheel_separation>0.220002</wheel_separation><wheel_radius>0.05</wheel_radius><topic>/cmd_vel</topic><odom_topic>/odom</odom_topic><tf_topic>/tf</tf_topic><frame_id>odom</frame_id><child_frame_id>base_link</child_frame_id><odom_publish_frequency>50</odom_publish_frequency></plugin></gazebo><gazebo reference="lidar_link"><sensor name="d02_lidar" type="gpu_lidar"><pose>0 0 0 0 0 0</pose><topic>/scan</topic><update_rate>10</update_rate><always_on>1</always_on><visualize>true</visualize><ray><scan><horizontal><samples>360</samples><resolution>1</resolution><min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle></horizontal></scan><range><min>0.12</min><max>8.0</max><resolution>0.01</resolution></range><noise><type>gaussian</type><mean>0.0</mean><stddev>0.01</stddev></noise></ray></sensor></gazebo><gazebo reference="base_link"><sensor name="imu_sensor" type="imu"><pose>0 0 0 0 0 0</pose><topic>/imu</topic><update_rate>50</update_rate><always_on>1</always_on><visualize>false</visualize></sensor></gazebo><gazebo reference="base_link"><sensor name="front_camera" type="camera"><pose>0.32 -0.07382 0.12 0 0 0</pose><topic>/camera/image</topic><update_rate>15</update_rate><always_on>1</always_on><visualize>true</visualize><camera><horizontal_fov>1.047</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image><clip><near>0.05</near><far>20.0</far></clip></camera></sensor></gazebo></robot>
